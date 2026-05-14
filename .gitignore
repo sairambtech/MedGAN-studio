@@ -1,0 +1,7 @@
+medgan-studio/backend/venv/
+medgan-studio/backend/__pycache__/
+medgan-studio/backend/pipeline/__pycache__/
+medgan-studio/workspace/
+*.pyc
+*.pth
+.env

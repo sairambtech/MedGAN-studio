@@ -1,0 +1,136 @@
+{
+  "29b80804-1876-4408-9ee6-5e736c5c38ab": {
+    "status": "running",
+    "logs": [
+      "Using built-in demo dataset.",
+      "Validating dataset...",
+      "  valid images : 80",
+      "  classes      : {'normal': 40, 'pneumonia': 40}",
+      "Preprocessing (grayscale 256×256)...",
+      "  processed 80 images → C:\\Users\\sai\\OneDrive\\Desktop\\GAN_medi\\medgan-studio\\workspace\\processed\\chest_xray\\images",
+      "  train=64  test=16",
+      "Training cGAN (epochs=20, batch=16, latent=128)...",
+      "✅ Epoch 1/20 complete."
+    ],
+    "result": null,
+    "created_at": "2026-05-14T19:50:49.087129"
+  },
+  "b24b9ceb-037d-4858-b790-dc84d9cc5538": {
+    "status": "done",
+    "logs": [
+      "Using built-in demo dataset.",
+      "Validating dataset...",
+      "  valid images : 80",
+      "  classes      : {'normal': 40, 'pneumonia': 40}",
+      "Preprocessing (grayscale 256×256)...",
+      "  processed 80 images → C:\\Users\\sai\\OneDrive\\Desktop\\GAN_medi\\medgan-studio\\workspace\\processed\\chest_xray\\images",
+      "  train=64  test=16",
+      "Training cGAN (epochs=20, batch=16, latent=128)...",
+      "✅ Epoch 1/20 complete.",
+      "✅ Epoch 2/20 complete.",
+      "✅ Epoch 3/20 complete.",
+      "✅ Epoch 4/20 complete.",
+      "✅ Epoch 5/20 complete.",
+      "✅ Epoch 6/20 complete.",
+      "✅ Epoch 7/20 complete.",
+      "✅ Epoch 8/20 complete.",
+      "✅ Epoch 9/20 complete.",
+      "✅ Epoch 10/20 complete.",
+      "✅ Epoch 11/20 complete.",
+      "✅ Epoch 12/20 complete.",
+      "epoch 13/20  step 50  D=1.3003  G=0.7553",
+      "✅ Epoch 13/20 complete.",
+      "✅ Epoch 14/20 complete.",
+      "✅ Epoch 15/20 complete.",
+      "✅ Epoch 16/20 complete.",
+      "✅ Epoch 17/20 complete.",
+      "✅ Epoch 18/20 complete.",
+      "✅ Epoch 19/20 complete.",
+      "✅ Epoch 20/20 complete.",
+      "Generating synthetics — allocation: {'pneumonia': 100, 'normal': 100}",
+      "  Generated 100 images for class 'pneumonia'",
+      "  Generated 100 images for class 'normal'",
+      "Computing quality metrics...",
+      "  SSIM=0.036 | near-dup=0.000 | FID=367.66 | QScore=36.45",
+      "Training downstream classifiers...",
+      "  Classifier epoch 1/5",
+      "  Classifier epoch 2/5",
+      "  Classifier epoch 3/5",
+      "  Classifier epoch 4/5",
+      "  Classifier epoch 5/5",
+      "  Classifier epoch 1/5",
+      "  Classifier epoch 2/5",
+      "  Classifier epoch 3/5",
+      "  Classifier epoch 4/5",
+      "  Classifier epoch 5/5",
+      "  real-only acc=0.500 | real+synth acc=0.875",
+      "Rendering visualizations...",
+      "Building export ZIP...",
+      "✅ Done! Export saved → C:\\Users\\sai\\OneDrive\\Desktop\\GAN_medi\\medgan-studio\\workspace\\exports\\medgan_export_chest_xray_1778789619.zip"
+    ],
+    "result": {
+      "metrics": {
+        "modality": "chest_xray",
+        "epochs": 20,
+        "n_real_train": 64,
+        "n_real_test": 16,
+        "n_synthetic": 200,
+        "class_distribution_before": {
+          "pneumonia": 32,
+          "normal": 32
+        },
+        "class_distribution_after": {
+          "pneumonia": 132,
+          "normal": 132
+        },
+        "ssim_mean": 0.035760726191076085,
+        "near_duplicate_rate": 0.0,
+        "proxy_fid": 367.6608876548293,
+        "quality_score": 36.45,
+        "classifier_real_only": {
+          "accuracy": 0.5,
+          "auroc": 0.984375,
+          "n_test": 16
+        },
+        "classifier_real_plus_synth": {
+          "accuracy": 0.875,
+          "auroc": 0.96875,
+          "n_test": 16
+        }
+      },
+      "export_zip": "C:\\Users\\sai\\OneDrive\\Desktop\\GAN_medi\\medgan-studio\\workspace\\exports\\medgan_export_chest_xray_1778789619.zip",
+      "gallery_real": [
+        "C:\\Users\\sai\\OneDrive\\Desktop\\GAN_medi\\medgan-studio\\workspace\\processed\\chest_xray\\images\\pneumonia_0005.png",
+        "C:\\Users\\sai\\OneDrive\\Desktop\\GAN_medi\\medgan-studio\\workspace\\processed\\chest_xray\\images\\normal_0026.png",
+        "C:\\Users\\sai\\OneDrive\\Desktop\\GAN_medi\\medgan-studio\\workspace\\processed\\chest_xray\\images\\normal_0036.png",
+        "C:\\Users\\sai\\OneDrive\\Desktop\\GAN_medi\\medgan-studio\\workspace\\processed\\chest_xray\\images\\normal_0033.png",
+        "C:\\Users\\sai\\OneDrive\\Desktop\\GAN_medi\\medgan-studio\\workspace\\processed\\chest_xray\\images\\pneumonia_0031.png",
+        "C:\\Users\\sai\\OneDrive\\Desktop\\GAN_medi\\medgan-studio\\workspace\\processed\\chest_xray\\images\\normal_0011.png",
+        "C:\\Users\\sai\\OneDrive\\Desktop\\GAN_medi\\medgan-studio\\workspace\\processed\\chest_xray\\images\\normal_0035.png",
+        "C:\\Users\\sai\\OneDrive\\Desktop\\GAN_medi\\medgan-studio\\workspace\\processed\\chest_xray\\images\\pneumonia_0026.png",
+        "C:\\Users\\sai\\OneDrive\\Desktop\\GAN_medi\\medgan-studio\\workspace\\processed\\chest_xray\\images\\pneumonia_0027.png",
+        "C:\\Users\\sai\\OneDrive\\Desktop\\GAN_medi\\medgan-studio\\workspace\\processed\\chest_xray\\images\\normal_0000.png",
+        "C:\\Users\\sai\\OneDrive\\Desktop\\GAN_medi\\medgan-studio\\workspace\\processed\\chest_xray\\images\\normal_0013.png",
+        "C:\\Users\\sai\\OneDrive\\Desktop\\GAN_medi\\medgan-studio\\workspace\\processed\\chest_xray\\images\\pneumonia_0006.png"
+      ],
+      "gallery_synth": [
+        "C:\\Users\\sai\\OneDrive\\Desktop\\GAN_medi\\medgan-studio\\workspace\\samples\\chest_xray\\synthetic\\pneumonia\\synth_pneumonia_00000.png",
+        "C:\\Users\\sai\\OneDrive\\Desktop\\GAN_medi\\medgan-studio\\workspace\\samples\\chest_xray\\synthetic\\pneumonia\\synth_pneumonia_00001.png",
+        "C:\\Users\\sai\\OneDrive\\Desktop\\GAN_medi\\medgan-studio\\workspace\\samples\\chest_xray\\synthetic\\pneumonia\\synth_pneumonia_00002.png",
+        "C:\\Users\\sai\\OneDrive\\Desktop\\GAN_medi\\medgan-studio\\workspace\\samples\\chest_xray\\synthetic\\pneumonia\\synth_pneumonia_00003.png",
+        "C:\\Users\\sai\\OneDrive\\Desktop\\GAN_medi\\medgan-studio\\workspace\\samples\\chest_xray\\synthetic\\pneumonia\\synth_pneumonia_00004.png",
+        "C:\\Users\\sai\\OneDrive\\Desktop\\GAN_medi\\medgan-studio\\workspace\\samples\\chest_xray\\synthetic\\pneumonia\\synth_pneumonia_00005.png",
+        "C:\\Users\\sai\\OneDrive\\Desktop\\GAN_medi\\medgan-studio\\workspace\\samples\\chest_xray\\synthetic\\pneumonia\\synth_pneumonia_00006.png",
+        "C:\\Users\\sai\\OneDrive\\Desktop\\GAN_medi\\medgan-studio\\workspace\\samples\\chest_xray\\synthetic\\pneumonia\\synth_pneumonia_00007.png",
+        "C:\\Users\\sai\\OneDrive\\Desktop\\GAN_medi\\medgan-studio\\workspace\\samples\\chest_xray\\synthetic\\pneumonia\\synth_pneumonia_00008.png",
+        "C:\\Users\\sai\\OneDrive\\Desktop\\GAN_medi\\medgan-studio\\workspace\\samples\\chest_xray\\synthetic\\pneumonia\\synth_pneumonia_00009.png",
+        "C:\\Users\\sai\\OneDrive\\Desktop\\GAN_medi\\medgan-studio\\workspace\\samples\\chest_xray\\synthetic\\pneumonia\\synth_pneumonia_00010.png",
+        "C:\\Users\\sai\\OneDrive\\Desktop\\GAN_medi\\medgan-studio\\workspace\\samples\\chest_xray\\synthetic\\pneumonia\\synth_pneumonia_00011.png"
+      ],
+      "balance_chart": "C:\\Users\\sai\\OneDrive\\Desktop\\GAN_medi\\medgan-studio\\workspace\\reports\\chest_xray_balance.png",
+      "real_preview": "C:\\Users\\sai\\OneDrive\\Desktop\\GAN_medi\\medgan-studio\\workspace\\reports\\chest_xray_real.png",
+      "synth_preview": "C:\\Users\\sai\\OneDrive\\Desktop\\GAN_medi\\medgan-studio\\workspace\\reports\\chest_xray_synth.png"
+    },
+    "created_at": "2026-05-14T20:02:59.316453"
+  }
+}

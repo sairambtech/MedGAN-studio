@@ -1,0 +1,2 @@
+modality,n_real,n_synthetic,ssim_mean,near_duplicate_rate,proxy_fid,quality_score,classifier_real_only,classifier_real_plus_synth
+chest_xray,64,50,0.028367488337494383,0.0,529.8342876707005,34.86,"{'accuracy': 0.5, 'auroc': 1.0, 'n_test': 16}","{'accuracy': 0.5625, 'auroc': 0.9375, 'n_test': 16}"

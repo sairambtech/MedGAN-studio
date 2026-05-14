@@ -1,0 +1,29 @@
+{
+  "modality": "chest_xray",
+  "epochs": 20,
+  "n_real_train": 64,
+  "n_real_test": 16,
+  "n_synthetic": 200,
+  "class_distribution_before": {
+    "pneumonia": 32,
+    "normal": 32
+  },
+  "class_distribution_after": {
+    "pneumonia": 132,
+    "normal": 132
+  },
+  "ssim_mean": 0.035760726191076085,
+  "near_duplicate_rate": 0.0,
+  "proxy_fid": 367.6608876548293,
+  "quality_score": 36.45,
+  "classifier_real_only": {
+    "accuracy": 0.5,
+    "auroc": 0.984375,
+    "n_test": 16
+  },
+  "classifier_real_plus_synth": {
+    "accuracy": 0.875,
+    "auroc": 0.96875,
+    "n_test": 16
+  }
+}

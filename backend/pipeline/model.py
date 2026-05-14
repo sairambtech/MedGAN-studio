@@ -13,7 +13,7 @@ class Generator(nn.Module):
         in_ch           = latent_dim + embed_dim
 
         def block(ic, oc, k=4, s=2, p=1, bn=True):
-            layers = [nn.ConvTranspose2d(ic, oc, k, s, p, bias=False)]
+            layers: list[nn.Module] = [nn.ConvTranspose2d(ic, oc, k, s, p, bias=False)]
             if bn: layers.append(nn.BatchNorm2d(oc))
             layers.append(nn.ReLU(True))
             return nn.Sequential(*layers)
@@ -48,7 +48,7 @@ class Discriminator(nn.Module):
         def sn(m): return nn.utils.spectral_norm(m)
 
         def block(ic, oc, bn=True):
-            layers = [sn(nn.Conv2d(ic, oc, 4, 2, 1))]
+            layers: list[nn.Module] = [sn(nn.Conv2d(ic, oc, 4, 2, 1))]
             if bn: layers.append(nn.BatchNorm2d(oc))
             layers.append(nn.LeakyReLU(0.2, inplace=True))
             return nn.Sequential(*layers)

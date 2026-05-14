@@ -1,0 +1,6 @@
+{
+  "python.analysis.extraPaths": [
+    "medgan-studio/backend"
+  ],
+  "python.envFile": "${workspaceFolder}/medgan-studio/backend/.env"
+}

@@ -23,7 +23,38 @@ SUPPORTED_EXTS = {".png", ".jpg", ".jpeg"}
 random.seed(SEED)
 np.random.seed(SEED)
 torch.manual_seed(SEED)
-if torch.cuda.is_available():
-    torch.cuda.manual_seed_all(SEED)
 
-DEVICE = torch.device("cuda" if torch.cuda.is_available() else "cpu")
+# ── Device Detection: Prefer Intel XPU, fallback to CPU ──────────────────────
+def _get_device():
+    """
+    Detect and select device: Intel XPU > CPU
+    Tries to import Intel Extension for PyTorch for XPU support.
+    """
+    # Try to enable Intel Extension for PyTorch if available
+    try:
+        import intel_extension_for_pytorch  # type: ignore  # noqa: F401
+        if torch.xpu.is_available():
+            device = torch.device("xpu:0")
+            torch.xpu.manual_seed_all(SEED)
+            return device, True
+    except (ImportError, RuntimeError, AttributeError):
+        # Intel extension not available or XPU not detected
+        pass
+    
+    # Fallback to CPU
+    device = torch.device("cpu")
+    return device, False
+
+DEVICE, XPU_AVAILABLE = _get_device()
+
+def log_device_info():
+    """Log device information at startup."""
+    if XPU_AVAILABLE:
+        try:
+            import torch.xpu
+            gpu_name = torch.xpu.get_device_name(0) if hasattr(torch.xpu, 'get_device_name') else "Intel Arc GPU"
+            return f"Using Intel XPU (GPU: {gpu_name})"
+        except Exception:
+            return "Using Intel XPU"
+    else:
+        return "Using CPU (Intel XPU not available)"

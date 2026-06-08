@@ -17,7 +17,7 @@ from .export import build_export_zip
 def run_pipeline(
     zip_path, epochs, batch_size, latent_dim,
     synthetic_count, modality_name, use_demo,
-    log_callback=None,
+    log_callback=None, cancel_flag=None,
 ):
     logs = []
 
@@ -79,7 +79,7 @@ def run_pipeline(
             epochs=epochs, batch_size=batch_size,
             latent_dim=latent_dim,
             ckpt_dir=ckpt_dir, sample_dir=sample_dir,
-            log_callback=log,
+            log_callback=log, cancel_flag=cancel_flag,
         )
 
         # ── Step 6 : Generate synthetics ────────────────────────────────────

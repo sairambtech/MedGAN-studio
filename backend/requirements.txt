@@ -1,5 +1,7 @@
 torch>=2.0.0
 torchvision>=0.15.0
+# Intel GPU support (optional - for Intel Arc GPU)
+# intel-extension-for-pytorch>=2.0.0  # Uncomment for Intel Arc GPU support
 fastapi>=0.110.0
 uvicorn[standard]>=0.29.0
 python-multipart>=0.0.9

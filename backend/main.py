@@ -14,9 +14,12 @@ from fastapi.middleware.cors import CORSMiddleware
 from fastapi.staticfiles import StaticFiles
 from fastapi.responses import FileResponse, JSONResponse, Response
 from pipeline.orchestrator import run_pipeline
-from pipeline.config import SUBDIRS
+from pipeline.config import SUBDIRS, log_device_info
 
 app = FastAPI(title="MedGAN Studio", version="1.0.0")
+
+# Log device info on startup
+print(f"🚀 {log_device_info()}")
 
 app.add_middleware(
     CORSMiddleware,
@@ -44,6 +47,8 @@ def save_jobs():
     JOB_FILE.write_text(json.dumps(jobs, indent=2, ensure_ascii=False), encoding="utf-8")
 
 jobs: dict = load_jobs()
+# Track cancel flags for running jobs
+cancel_flags: dict = {}
 
 @app.get("/")
 def root():
@@ -90,6 +95,9 @@ async def start_pipeline(
             jobs[job_id]["logs"].append(msg)
             save_jobs()
 
+        # Create a cancel flag for this job
+        cancel_flags[job_id] = {"stop": False}
+
         jobs[job_id]["status"] = "running"
         save_jobs()
 
@@ -102,6 +110,7 @@ async def start_pipeline(
             modality_name=modality_name,
             use_demo=use_demo or not zip_path,
             log_callback=cb,
+            cancel_flag=cancel_flags[job_id],
         )
 
         jobs[job_id]["result"] = {
@@ -116,6 +125,10 @@ async def start_pipeline(
         jobs[job_id]["status"] = "error" if result["metrics_dict"].get("error") else "done"
         save_jobs()
 
+        # Clean up the cancel flag
+        if job_id in cancel_flags:
+            del cancel_flags[job_id]
+
     background_tasks.add_task(_run)
     return {"job_id": job_id}
 
@@ -129,6 +142,33 @@ def job_status(job_id: str):
         "logs": job["logs"][-100:],
         "result": job["result"],
     }
+
+@app.post("/api/stop/{job_id}")
+def stop_job(job_id: str):
+    """Stop a running job by setting its cancel flag."""
+    job = jobs.get(job_id)
+    if not job:
+        return JSONResponse({"error": "Job not found"}, status_code=404)
+    
+    if job.get("status") != "running":
+        return JSONResponse(
+            {"error": f"Cannot stop job with status '{job.get('status')}'", "status": job.get("status")},
+            status_code=400
+        )
+    
+    # Set the cancel flag
+    if job_id in cancel_flags:
+        cancel_flags[job_id]["stop"] = True
+        return {
+            "success": True,
+            "message": "Stop signal sent. Training will stop after current epoch.",
+            "job_id": job_id
+        }
+    else:
+        return JSONResponse(
+            {"error": "Job is not running or cancel flag not found"},
+            status_code=400
+        )
 
 @app.get("/api/jobs/pending")
 def pending_jobs():

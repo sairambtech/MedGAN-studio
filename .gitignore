@@ -5,3 +5,14 @@ medgan-studio/workspace/
 *.pyc
 *.pth
 .env
+
+backend/venv/
+__pycache__/
+*.pyc
+*.pth
+.env
+workspace/
+project-tree.txt
+jobs.json
+*.pt
+*.zip

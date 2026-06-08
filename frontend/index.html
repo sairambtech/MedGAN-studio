@@ -391,6 +391,7 @@ footer span{color:var(--blue);font-weight:700}
               oninput="document.getElementById('synthVal').textContent=this.value">
           </div>
           <button class="run-btn" id="runBtn" onclick="startRun()">🚀 Run Pipeline</button>
+          <button class="run-btn" id="stopBtn" onclick="stopRun()" style="display:none;background:linear-gradient(135deg,#dc2626,#991b1b);margin-top:8px">⏹️ Stop Training</button>
         </div>
       </div>
 
@@ -673,11 +674,14 @@ function switchTab(id,btn){
 // ── Run Pipeline ──────────────────────────────────────────────────────────────
 async function startRun(){
   const runBtn=document.getElementById('runBtn');
+  const stopBtn=document.getElementById('stopBtn');
   const useDemo=document.getElementById('useDemo').checked;
   const file=fileInput.files[0];
   if(!useDemo&&!file){alert('Please upload a ZIP or enable Demo Mode.');return;}
   runBtn.disabled=true;
   runBtn.innerHTML='<span class="spinner"></span> Running Pipeline...';
+  stopBtn.style.display='block';
+  stopBtn.disabled=false;
   setStatus('running','Pipeline initialising...');
   clearOutputs();startProgress();
   appendLog('info','🚀 Submitting job to backend...');
@@ -702,6 +706,30 @@ async function startRun(){
   }
 }
 
+async function stopRun(){
+  if(!jobId){alert('No job running.');return;}
+  const stopBtn=document.getElementById('stopBtn');
+  stopBtn.disabled=true;
+  stopBtn.innerHTML='<span class="spinner"></span> Stopping...';
+  appendLog('info','🛑 Sending stop signal to backend...');
+  try{
+    const res=await fetch(`${API}/api/stop/${jobId}`,{method:'POST'});
+    const data=await res.json();
+    if(res.ok){
+      appendLog('warn','⏹️ Stop signal sent. Training will stop after current epoch.');
+      appendLog('info',data.message);
+    }else{
+      appendLog('error','❌ Failed to stop job: '+(data.error||'Unknown error'));
+      stopBtn.disabled=false;
+      stopBtn.innerHTML='⏹️ Stop Training';
+    }
+  }catch(e){
+    appendLog('error','❌ Failed to stop: '+e.message);
+    stopBtn.disabled=false;
+    stopBtn.innerHTML='⏹️ Stop Training';
+  }
+}
+
 async function pollStatus(){
   if(!jobId)return;
   try{
@@ -709,7 +737,7 @@ async function pollStatus(){
     const data=await res.json();
     const newLogs=data.logs.slice(lastLogCount);
     newLogs.forEach(line=>{
-      const t=line.startsWith('✅')?'success':line.startsWith('⚠')?'warn':line.startsWith('❌')?'error':'';
+      const t=line.startsWith('✅')?'success':line.startsWith('⚠')?'warn':line.startsWith('❌')?'error':line.startsWith('🛑')?'warn':'';
       appendLog(t,line);
     });
     lastLogCount=data.logs.length;
@@ -940,7 +968,16 @@ function startProgress(){
 }
 function stopProgress(){if(progInterval){clearInterval(progInterval);progInterval=null;}}
 function setProgress(v){document.getElementById('progressBar').style.width=v+'%';}
-function resetBtn(){const b=document.getElementById('runBtn');b.disabled=false;b.innerHTML='🚀 Run Pipeline';stopProgress();}
+function resetBtn(){
+  const b=document.getElementById('runBtn');
+  const sb=document.getElementById('stopBtn');
+  b.disabled=false;
+  b.innerHTML='🚀 Run Pipeline';
+  sb.style.display='none';
+  sb.disabled=false;
+  sb.innerHTML='⏹️ Stop Training';
+  stopProgress();
+}
 function openModal(src){document.getElementById('modalImg').src=src;document.getElementById('imgModal').classList.add('open');}
 function closeModal(e){if(!e||e.target===document.getElementById('imgModal'))document.getElementById('imgModal').classList.remove('open');}
 </script>
